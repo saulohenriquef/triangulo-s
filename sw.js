@@ -1,6 +1,7 @@
 // Triângulo S — cache offline (o mesmo jeito do sw.js do StompBox Remote).
 // Ao publicar uma versão nova, mude o número do CACHE para forçar a atualização.
 //
+// v3.0 (30/12/2026 22:23) — só o número (o modo AT).
 // v2.0 (30/12/2026 01:22) — primeira versão do app. Guarda a página (os sons estão dentro dela),
 //         o manifest e o ícone. Os PNGs do ícone ficam fora da lista de propósito: quem os
 //         busca é o Android, ao instalar ou atualizar o app.
@@ -10,7 +11,7 @@
 //     servidor se mudou (cache: 'no-cache') e guarda a nova pra próxima abertura.
 //  3) Só mexe em pedidos do próprio site.
 //  4) Sem internet, uma navegação que não bate com o que está guardado recebe o index.html.
-const CACHE = 'triangulo-s-v2.0';
+const CACHE = 'triangulo-s-v3.0';
 const ARQUIVOS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', ev => {

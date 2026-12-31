@@ -5,9 +5,52 @@ Copyright (c) 2026 Saulo Henrique Evangelista Fernandes.
 Todos os direitos reservados.
 
 ============================================================
-TRIÂNGULO S — v2.0 (30-12-2026 01h22, horário de Brasília)
+TRIÂNGULO S — v3.0 (30-12-2026 22h23, horário de Brasília)
 ============================================================
-v2.0 — O TRIÂNGULO VIRA APP (PWA) NO GITHUB (feita sobre a v1.4
+v3.0 — O MODO AT, COMO O DA STOMPBOX (feita sobre a v2.0 30-12-2026 01h22)
+O PEDIDO (Saulo): "Vamos pegar o triângulo e fazer o modo AT dele igual na
+Stompbox. Será a versão V2.0". A v2.0 já existe (o app), e versão não se
+sobrescreve: esta é a v3.0, e a v2.0 fica guardada.
+1. O AT DO FIRMWARE v70.1 (AT_CLASSICO 0, o looper de uma camada, desde a
+   v46.0), portado conta por conta:
+   - OUVINDO: tudo toca normal e entra na conta. 35 ms depois de cada nota
+     (lpEntender) a página acha a semicolcheia (a maior subdivisão em que
+     todos os intervalos encaixam, afinada com todos eles), põe cada
+     instante na grade (notas a menos de 35 ms são um instante só) e acha
+     a VOLTA: o trecho que se repete, com pelo menos duas voltas e 4
+     instantes, de 1 a 16 semicolcheias; ganha o que se sustenta mais pra
+     trás. Não entendeu com tudo? Tenta com os 20 e com os 10 instantes
+     mais novos. Entendeu: o VERDE acende.
+   - LARGAR: com o verde aceso, segure o último toque 0,3 s
+     (HOLD_INICIA_MS) — no triângulo, num botão ou na tecla do pedal USB. A
+     máquina continua a volta dali, em fase; o que caiu dentro do hold só
+     toca na volta seguinte (o que passou há menos de 30 ms ainda toca).
+     O chacoalho não segura: pra ele há o botão "Largar", que faz o mesmo.
+   - TOCANDO: o botão de um slot que está na volta PARA tudo, sem som, e a
+     página volta a ouvir do zero. O de um slot que não está nela toca por
+     cima. Os slots aqui são três: o TRI S (o triângulo, a seta, o espaço,
+     o Enter e o chacoalho), o Abafado e o Aberto.
+   - O T+/T- muda o andamento 1 BPM sem sair do lugar na volta.
+   - Sem tocar por 6 s (LP_ABANDONO_MS), esquece o que ouviu.
+   - Na entrada do modo aparece "AUTO" por 0,3 s (AT_AVISO_MS).
+2. O FORRÓ (o reconhecimento de ritmo, a chave WR1 do pedal, ligada de
+   fábrica): uma volta de 4 ou 8 semicolcheias com 3 abafados e 1 aberto
+   por tempo é o Triângulo de Forró. Os acentos da tabela do FR vão por
+   cima: o aberto cheio, a cabeça 225 e o "e" e o "a" 210 (em 256), e o BPM
+   sai sem a dúvida de oitava. A caixa "Reconhecer o forró" desliga (WR0):
+   a volta toca como foi tocada.
+3. O TRI S NO AT volta ao 1C parado por 1,5 tempo do BPM da volta (de 0,25
+   a 2 s), como no pedal; antes da primeira volta vale a régua "Volta ao
+   1C".
+4. A VOZ: continua uma só (o poolTriangulo); a nota da máquina, que é
+   agendada no relógio do áudio uns 120 ms antes, corta a anterior no
+   instante dela, e a nota tocada por cima também.
+5. O QUE FICOU DE FORA do AT do pedal: as camadas (são do LOOPER, não do
+   AT), o swing (o pedal vem com 0%), o click e os outros ritmos do FR
+   (vaneira, samba e moda pedem bumbo ou blocos, que aqui não há).
+6. O resto (sons, desenho, o SB de antes, o chacoalho, o app) é a v2.0.
+============================================================
+v2.0 — O TRIÂNGULO VIRA APP (PWA) NO GITHUB (30/12/2026 01:22, feita sobre a v1.4
 29-12-2026 15h50)
 O PEDIDO (Saulo): "Vamos pegar esse triângulo virtual que criamos e vamos
 criar um repositório no Github pra ele, fazer o deploy e pwa igual o
@@ -128,7 +171,7 @@ depende do aparelho). Foi testada no Chromium do computador.
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#1f1c25">
-<title>Triângulo S v2.0</title>
+<title>Triângulo S v3.0</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -185,6 +228,19 @@ select{flex:1;font-size:15px;padding:8px;border-radius:10px;background:#16141b;c
 #inicio{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;z-index:9}
 #inicio button{font:700 20px system-ui,sans-serif;padding:18px 26px;border-radius:18px;border:0;background:var(--limao);color:#111}
 #inicio.some{display:none}
+/* v3.0 — o modo AT */
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+button.b.modoB.on{border-color:var(--limao);background:#c6ff3d22}
+button.b:disabled{opacity:.4}
+.atPainel{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:10px;margin-bottom:8px}
+.atTopo{display:flex;align-items:center;gap:10px}
+#atLed{width:18px;height:18px;border-radius:50%;background:#16141b;border:2px solid var(--linha);flex:none}
+#atLed.verde{background:#3ddc6a;border-color:#3ddc6a;box-shadow:0 0 10px #3ddc6a}
+#atLed.toca{background:#3ddc6a;border-color:#fff;box-shadow:0 0 12px #3ddc6a}
+#atBpm{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+#atRitmo{font-size:14px;font-weight:700;color:var(--aberto)}
+#atEst{font-size:13px;color:var(--dim);margin:6px 0 8px;min-height:34px}
+.atBotoes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 @media (prefers-reduced-motion:reduce){#brilho{transition:none}}
 </style>
 </head>
@@ -192,7 +248,7 @@ select{flex:1;font-size:15px;padding:8px;border-radius:10px;background:#16141b;c
 <div id="inicio"><button type="button" id="ligar">Tocar o triângulo</button></div>
 <div class="wrap">
   <h1>Triângulo S</h1>
-  <p class="sub">O TRI S da StompBox: 1C 2C 3O 4C, voltando ao 1 depois de parado.</p>
+  <p class="sub">O TRI S da StompBox: 1C 2C 3O 4C, voltando ao 1 depois de parado. No AT, a volta toca sozinha.</p>
 
   <button type="button" id="palco" aria-label="Tocar o triângulo S">
     <svg viewBox="0 0 160 140" aria-hidden="true">
@@ -229,6 +285,19 @@ select{flex:1;font-size:15px;padding:8px;border-radius:10px;background:#16141b;c
     <div class="passo C" data-i="3"><b>4C</b><span>abafado</span></div>
   </div>
   <div id="estado">Próximo: 1C</div>
+  <div class="modos">
+    <button type="button" class="b modoB" id="mSB">SB<small>toque a toque</small></button>
+    <button type="button" class="b modoB" id="mAT">AT<small>a volta toca sozinha</small></button>
+  </div>
+  <div class="atPainel" id="atPainel" style="display:none">
+    <div class="atTopo"><i id="atLed" aria-hidden="true"></i><span id="atBpm">AT</span><span id="atRitmo"></span></div>
+    <div id="atEst" aria-live="polite"></div>
+    <div class="atBotoes">
+      <button type="button" class="b" id="atMenos">T−<small>1 BPM</small></button>
+      <button type="button" class="b" id="atLargar">Largar<small>como segurar</small></button>
+      <button type="button" class="b" id="atMais">T+<small>1 BPM</small></button>
+    </div>
+  </div>
 
   <div class="botoes">
     <button type="button" class="b aba" id="bAba">Abafado<small>TRI ABA</small></button>
@@ -247,7 +316,9 @@ select{flex:1;font-size:15px;padding:8px;border-radius:10px;background:#16141b;c
     <div class="linhaC"><label for="forca">Força do chacoalho</label><input type="range" id="forca" min="6" max="30" step="1" value="14"><output id="forcaV">14 m/s²</output></div>
     <div class="linhaC"><label for="esp">Volta ao 1C</label><input type="range" id="esp" min="25" max="200" step="5" value="100"><output id="espV">1,0 s</output></div>
     <p class="nota" id="notaSom"></p>
-    <p class="nota">No pedal, no SB, o TRI S volta ao 1C parado por 1 s. No MN, no AT e no FR a espera é 1,5 tempo do BPM do tap (de 0,25 a 2 s), e é isso que a régua "Volta ao 1C" imita.</p>
+    <div class="linhaC"><label for="atWR">Reconhecer o forró</label><input type="checkbox" id="atWR" checked><span class="nota" style="margin:0">no AT: os acentos do forró na volta (a chave WR1 do pedal)</span></div>
+    <p class="nota">No pedal, no SB, o TRI S volta ao 1C parado por 1 s. No MN, no AT e no FR a espera é 1,5 tempo do BPM do tap (de 0,25 a 2 s), e é isso que a régua "Volta ao 1C" imita. No AT daqui, depois da primeira volta, vale o BPM dela.</p>
+    <p class="nota">AT: toque a levada até o verde acender, segure o último toque 0,3 s (ou toque em Largar) e a volta segue sozinha. Tocando, o triângulo (ou o botão que está na volta) para; o outro botão toca por cima.</p>
     <p class="nota">Chacoalhar: cada chacoalhada que passa da força escolhida é um toque do TRI S. Funciona no site e no app instalado, no Chrome do celular. Aberta como arquivo baixado, ou no app do Claude, o celular não passa o movimento pra página.</p>
     <p class="nota">Pedal USB (teclado): seta pra cima, espaço ou Enter tocam o TRI S; seta pro lado recomeça; A toca o abafado e O o aberto.</p>
     <p class="nota" id="lat"></p>
@@ -270,7 +341,7 @@ select{flex:1;font-size:15px;padding:8px;border-radius:10px;background:#16141b;c
     <button type="button" class="b" id="bInstalar">Instalar<small>na tela inicial</small></button>
     <p class="nota">Instalado, ele abre como um app e funciona sem internet. Também dá pelo menu do Chrome (⋮) &gt; Instalar app.</p>
   </div>
-  <p class="nota" style="text-align:center;margin-top:14px">Triângulo S v2.0 · 30-12-2026 01h22</p>
+  <p class="nota" style="text-align:center;margin-top:14px">Triângulo S v3.0 · 30-12-2026 22h23</p>
 </div>
 
 <script>
@@ -314,32 +385,49 @@ let travaTela = null;
 async function manterTelaAcesa(){ try { if ('wakeLock' in navigator && !travaTela){ travaTela = await navigator.wakeLock.request('screen'); travaTela.addEventListener('release', () => { travaTela = null; }); } } catch(e){} }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ctx) manterTelaAcesa(); });
 
-// uma voz só (o poolTriangulo): o toque novo corta o que soa numa rampa de 5,8 ms
-function tocar(tipo){
+// uma voz só (o poolTriangulo): o toque novo corta o que soa numa rampa de 5,8 ms.
+// v3.0 — a nota pode vir agendada (a volta do AT, uns 120 ms antes): cada nota corta as que começaram antes dela, no instante
+// dela, e é cortada pela primeira que já estiver agendada depois. ATÉ A v2.0: uma voz, sempre "agora".
+let vozes = [];
+function cortar(v, t){
+  if (t >= v.corte) return;
+  v.corte = t;
+  const gp = v.g.gain; gp.cancelScheduledValues(t); gp.setValueAtTime(v.ganho, t); gp.linearRampToValueAtTime(0, t + RAMPA_CORTE);
+  try { v.src.stop(t + RAMPA_CORTE + 0.005); } catch(e){}
+}
+function tocar(tipo, quando, ganho, daMaquina){
   if (!ctx) ligarAudio();
-  const t = ctx.currentTime, par = montarBuffers(somAtual);
-  if (vozAtual){
-    const g = vozAtual.g.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + RAMPA_CORTE);
-    try { vozAtual.src.stop(t + RAMPA_CORTE + 0.005); } catch(e){}
-  }
-  const src = ctx.createBufferSource(), g = ctx.createGain();
-  src.buffer = par[tipo === 'O' ? 'aberto' : 'abafado']; src.connect(g); g.connect(mestre); src.start(t);
-  const v = vozAtual = { src, g };
-  src.onended = () => { if (vozAtual === v) vozAtual = null; };
-  animar(tipo, src.buffer.duration);
+  const agora = ctx.currentTime, t = (quando == null || quando < agora) ? agora : quando, par = montarBuffers(somAtual);
+  const src = ctx.createBufferSource(), g = ctx.createGain(), gv = ganho == null ? 1 : ganho;
+  src.buffer = par[tipo === 'O' ? 'aberto' : 'abafado']; g.gain.value = gv; src.connect(g); g.connect(mestre); src.start(t);
+  const v = { src, g, t, ganho: gv, corte: Infinity, maquina: !!daMaquina, anim: null };
+  vozes = vozes.filter(w => w.corte > agora && w.t + w.src.buffer.duration > agora);
+  for (const w of vozes){ if (w.t <= t) cortar(w, t); else cortar(v, w.t); }
+  vozes.push(v);
+  src.onended = () => { vozes = vozes.filter(w => w !== v); };
+  if (t - agora > 0.004) v.anim = setTimeout(() => animar(tipo, src.buffer.duration), (t - agora) * 1000);
+  else animar(tipo, src.buffer.duration);
+  return v;
+}
+// v3.0 — o PARAR do AT: as notas da máquina que ainda não começaram não tocam
+function pararMaquina(){
+  if (!ctx) return;
+  const agora = ctx.currentTime;
+  vozes = vozes.filter(w => { if (w.maquina && w.t > agora){ clearTimeout(w.anim); try { w.src.stop(); } catch(e){} return false; } return true; });
 }
 
 // o TRI S: o passo, e a volta ao 1C depois de parado (o triSToqueRecomeca)
 function toqueTriS(){
-  const agora = performance.now();
-  if (ultimoToque && agora - ultimoToque > esperaMs) passo = 0;
+  const agora = performance.now(), espera = esperaAtual();   // v3.0: no AT, 1,5 tempo do BPM da volta
+  if (ultimoToque && agora - ultimoToque > espera) passo = 0;
   ultimoToque = agora;
   const i = passo, tipo = PASSOS[i];
   passo = (passo + 1) % PASSOS.length;
   tocar(tipo);
   marcarPasso(i);
   clearTimeout(timerParado);
-  timerParado = setTimeout(() => { passo = 0; ultimoToque = 0; marcarPasso(-1); $('#estado').textContent = 'Parado: o próximo toque é o 1C'; }, esperaMs + 5);
+  timerParado = setTimeout(() => { passo = 0; ultimoToque = 0; marcarPasso(-1); $('#estado').textContent = 'Parado: o próximo toque é o 1C'; }, espera + 5);
+  return tipo;   // v3.0: o AT anota o que soou
 }
 function recomecar(){ passo = 0; ultimoToque = 0; clearTimeout(timerParado); marcarPasso(-1); $('#estado').textContent = 'Recomeçado: o próximo toque é o 1C'; }
 function marcarPasso(i){
@@ -387,24 +475,27 @@ function quadro(agora){
 }
 
 // ---------- os toques ----------
-function aoToque(el, f){
+function aoToque(el, f, solta){
   el.addEventListener('pointerdown', e => { e.preventDefault(); if (e.button > 0) return; el.classList.add('ap'); f(); });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, () => el.classList.remove('ap')));
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, () => { el.classList.remove('ap'); if (solta) solta(); }));
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') e.preventDefault(); });   // o teclado vai pelo document
   el.addEventListener('contextmenu', e => e.preventDefault());
 }
-aoToque($('#palco'), () => { $('#dica').textContent = ''; toqueTriS(); });
-aoToque($('#bAba'), () => tocar('C'));
-aoToque($('#bAbe'), () => tocar('O'));
+aoToque($('#palco'), () => apertou(1, entrada(1)), () => soltou(1));   // v3.0: pela entrada() (o AT) e com o soltar (o hold)
+aoToque($('#bAba'), () => apertou(2, entrada(2)), () => soltou(2));
+aoToque($('#bAbe'), () => apertou(3, entrada(3)), () => soltou(3));
 aoToque($('#bRec'), recomecar);
 document.addEventListener('keydown', e => {
   if (e.repeat || e.target.tagName === 'SELECT') return;
   const k = e.key;
-  if (k === 'ArrowUp' || k === 'ArrowDown' || k === ' ' || k === 'Enter'){ e.preventDefault(); ligarIni(); toqueTriS(); }
+  if (k === 'ArrowUp' || k === 'ArrowDown' || k === ' ' || k === 'Enter'){ e.preventDefault(); apertou(1, entrada(1)); }
   else if (k === 'ArrowLeft' || k === 'ArrowRight'){ e.preventDefault(); recomecar(); }
-  else if (k === 'a' || k === 'A'){ ligarIni(); tocar('C'); }
-  else if (k === 'o' || k === 'O'){ ligarIni(); tocar('O'); }
+  else if (k === 'a' || k === 'A') apertou(2, entrada(2));
+  else if (k === 'o' || k === 'O') apertou(3, entrada(3));
 });
+// v3.0 — a tecla solta (o pedal USB solta a tecla quando o pé sai): o fim do hold
+const TECLA_SLOT = { ArrowUp: 1, ArrowDown: 1, ' ': 1, Enter: 1, a: 2, A: 2, o: 3, O: 3 };
+document.addEventListener('keyup', e => { const s = TECLA_SLOT[e.key]; if (s) soltou(s); });
 
 // ---------- os ajustes ----------
 const sel = $('#som');
@@ -445,7 +536,7 @@ function aoMovimento(e){
   const f = Math.sqrt(ax * ax + ay * ay + az * az), agora = performance.now();
   chac.pico = Math.max(chac.pico * .9, f);
   if (chac.armado && f > chac.limiar && agora - chac.ultimo > ESPERA_MIN_MS){
-    chac.armado = false; chac.ultimo = agora; ligarIni(); toqueTriS();
+    chac.armado = false; chac.ultimo = agora; entrada(1);   // v3.0: pela entrada() (o AT)
   } else if (!chac.armado && f < chac.limiar * .5) chac.armado = true;
 }
 let rafMedidor = 0;
@@ -518,6 +609,282 @@ try { if (localStorage.getItem('triS.chac') === '1') ligarChac(false); } catch(e
 function ligarIni(){ ligarAudio(); $('#inicio').classList.add('some'); }
 $('#ligar').addEventListener('pointerdown', e => { e.preventDefault(); ligarIni(); });
 $('#ligar').addEventListener('click', ligarIni);
+
+// ---------- v3.0: o MODO AT, como o da StompBox (firmware v70.1, AT_CLASSICO 0: o looper de uma camada) ----------
+// Ouvindo, tudo toca normal e entra na conta. A conta (lpEntender, 35 ms depois de cada nota) acha a semicolcheia, põe cada
+// instante na grade e acha a VOLTA, o trecho que se repete (pelo menos duas voltas e 4 instantes). Entendeu: o VERDE acende.
+// Segurar a última nota por 0,3 s (HOLD_INICIA_MS) larga a volta: a máquina continua dali, em fase. Tocando, o botão de um
+// slot que está na volta PARA tudo, sem som, e volta a ouvir do zero; o de um slot que não está nela toca por cima.
+// Aqui os slots são três: 1 = o TRI S (o triângulo, a seta, o espaço, o Enter e o chacoalho), 2 = o Abafado, 3 = o Aberto.
+const AT_K = { MAX_NOTAS: 64, MAX_VOLTA: 32, MAX_SLOTS: 16, MAX_INST: 40, JUNTO_MS: 35, SLOT_MIN_MS: 80, ERRO_MAX: .33,
+  MIN_INST: 4, MAX_DIV: 6, ATRASO_OK_MS: 30, ABANDONO_MS: 6000, HOLD_MS: 300, AVISO_MS: 300, BPM_MIN: 30, BPM_MAX: 300,
+  ADIANTE_MS: 120, ATRASO_PULA_MS: 80 };
+let modo = 'SB';
+const at = { ouvido: [], perdeuInicio: false, ouvindo: true, verde: false, volta: [], periodo: 0, slotMs: 0, ancora0: 0,
+  bpmAchado: 0, ritmoAchado: '', ritmo: '', bpm: 0, voltaN: 0, prox: 0, reconhecer: true,
+  tEnt: null, tAband: null, tHold: null, tAviso: null, relogio: null, aviso: false };
+let segurando = null;   // { slot, desde, nota }: o dedo (ou a tecla) que segue em cima
+
+const assinaturaDe = (prim, qtd) => { const s = new Set(); for (let j = 0; j < qtd; j++) s.add(at.ouvido[prim + j].idx); return [...s].sort().join(''); };
+// os INSTANTES: notas a menos de 35 ms da primeira do grupo são um instante só (lpMontarInstantes)
+function atInstantes(){
+  const o = at.ouvido; let total = 0, ini = 0;
+  for (let k = 0; k < o.length; k++){ const q = o[k].quando; if (total === 0 || q - ini > AT_K.JUNTO_MS){ total++; ini = q; } }
+  const pular = total > AT_K.MAX_INST ? total - AT_K.MAX_INST : 0;
+  const r = { t: [], prim: [], qtd: [], base: 0, completo: pular === 0 && !at.perdeuInicio };
+  let visto = 0; ini = 0;
+  for (let k = 0; k < o.length; k++){
+    const q = o[k].quando;
+    if (visto === 0 || q - ini > AT_K.JUNTO_MS){
+      ini = q; visto++; if (visto <= pular) continue;
+      if (!r.t.length) r.base = q;
+      r.t.push(q - r.base); r.prim.push(k); r.qtd.push(1);
+    } else if (visto > pular) r.qtd[r.qtd.length - 1] = k - r.prim[r.prim.length - 1] + 1;
+  }
+  return r;
+}
+// A CONTA (lpAnalisar): a semicolcheia, a grade e o tamanho da volta (0 = não entendeu)
+function atAnalisar(t, prim, qtd, inicioConhecido){
+  let m = t.length; if (m < AT_K.MIN_INST) return null;
+  let dMin = 1e9;
+  for (let i = 0; i + 1 < m; i++){ const d = t[i + 1] - t[i]; if (d >= AT_K.SLOT_MIN_MS && d < dMin) dMin = d; }
+  if (dMin > 1e8) return null;
+  let somaC = 0, qC = 0;
+  for (let i = 0; i + 1 < m; i++){ const d = t[i + 1] - t[i]; if (d >= dMin && d <= dMin * 1.5){ somaC += d; qC++; } }
+  const c = somaC / qC, erro = [], slotDe = [];
+  let melhor = 1e9, testados = 0;
+  for (let k = 1; k <= AT_K.MAX_DIV; k++){
+    const s0 = c / k; if (s0 < AT_K.SLOT_MIN_MS) break;
+    let sB = s0, eB = 1e30;
+    for (let j = -6; j <= 10; j++){
+      const s = s0 * (1 + .02 * j); let soma = 0;
+      for (let i = 0; i + 1 < m; i++){ const d = t[i + 1] - t[i], e = d - Math.round(d / s) * s; soma += e * e; }
+      soma /= s * s;
+      if (soma < eB){ eB = soma; sB = s; }
+    }
+    let num = 0, den = 0;
+    for (let i = 0; i + 1 < m; i++){ const d = t[i + 1] - t[i], r = Math.round(d / sB); num += d * r; den += r * r; }
+    if (den > 0) sB = num / den;
+    let soma = 0;
+    for (let i = 0; i + 1 < m; i++){ const d = t[i + 1] - t[i], e = d - Math.round(d / sB) * sB; soma += e * e; }
+    slotDe[k - 1] = sB; erro[k - 1] = Math.sqrt(soma / (m - 1));
+    if (erro[k - 1] < melhor) melhor = erro[k - 1];
+    testados = k;
+  }
+  if (!testados) return null;
+  let slot = 0, erroDoSlot = 0;
+  for (let k = 1; k <= testados; k++) if (erro[k - 1] <= melhor * 1.35 + 6){ slot = slotDe[k - 1]; erroDoSlot = erro[k - 1]; break; }
+  if (slot < AT_K.SLOT_MIN_MS || erroDoSlot > AT_K.ERRO_MAX * slot) return null;
+  let n = [];
+  for (let passada = 0; passada < 2; passada++){
+    n = [0];
+    for (let i = 0; i + 1 < m; i++){ let r = Math.round((t[i + 1] - t[i]) / slot); if (r < 0) r = 0; n.push(n[i] + r); }
+    if (n[m - 1] <= 0) return null;
+    slot = (t[m - 1] - t[0]) / n[m - 1];
+  }
+  // instantes na mesma semicolcheia viram um só
+  const T = [], P = [], Q = [], N = [];
+  for (let i = 0; i < m; i++){
+    const w = N.length;
+    if (w > 0 && n[i] === N[w - 1]) Q[w - 1] = prim[i] + qtd[i] - P[w - 1];
+    else { T.push(t[i]); P.push(prim[i]); Q.push(qtd[i]); N.push(n[i]); }
+  }
+  m = N.length; if (m < AT_K.MIN_INST) return null;
+  const assin = P.map((p, i) => assinaturaDe(p, Q[i])), nUlt = N[m - 1];
+  const temPar = (alvo, a) => { for (let i = 0; i < m; i++){ if (N[i] === alvo) return assin[i] === a; if (N[i] > alvo) break; } return false; };
+  let periodo = 0, melhorFalha = 32767;
+  for (let p = 1; p <= AT_K.MAX_SLOTS; p++){
+    let falha = -32768;
+    for (let i = 0; i < m; i++){
+      const antes = N[i] - p;
+      if ((antes >= 0 || inicioConhecido) && antes > falha && !temPar(antes, assin[i])) falha = antes;
+      const depois = N[i] + p;
+      if (depois <= nUlt && N[i] > falha && !temPar(depois, assin[i])) falha = N[i];
+    }
+    const tamanho = falha === -32768 ? nUlt + 1 : nUlt - falha;
+    if (tamanho < 2 * p) continue;
+    let dentro = 0; for (let i = 0; i < m; i++) if (N[i] > falha) dentro++;
+    if (dentro < AT_K.MIN_INST) continue;
+    const falhaTocada = falha < -1 ? -1 : falha;
+    if (falhaTocada < melhorFalha){ melhorFalha = falhaTocada; periodo = p; }
+  }
+  return periodo ? { periodo, slot, t: T, prim: P, qtd: Q, n: N } : null;
+}
+// lpEntenderDe: tenta com tudo, depois só com os 20 e os 10 instantes mais novos; achando, deixa a volta pronta
+function atEntender(){
+  let ins = null, a = null, primeiro = 0;
+  for (let tentativa = 0; tentativa < 3 && !a; tentativa++){
+    ins = atInstantes();
+    const total = ins.t.length; if (total < AT_K.MIN_INST) return false;
+    const usar = tentativa === 0 ? total : (tentativa === 1 ? 20 : 10);
+    if (tentativa > 0 && usar >= total) break;
+    primeiro = total - usar;
+    a = atAnalisar(ins.t.slice(primeiro), ins.prim.slice(primeiro), ins.qtd.slice(primeiro), ins.completo && primeiro === 0);
+  }
+  if (!a) return false;
+  const { t, prim, qtd, n } = a, m = n.length, nUlt = n[m - 1];
+  let periodo = a.periodo, slot = a.slot;
+  // a grade pela reta das duas últimas voltas (ou das últimas 8 semicolcheias)
+  const janela = Math.max(8, 2 * periodo), nIni = nUlt - janela + 1;
+  let mt = 0, mn = 0, q = 0;
+  for (let i = 0; i < m; i++) if (n[i] >= nIni){ mt += t[i]; mn += n[i]; q++; }
+  let t0, b;
+  if (q >= 3){
+    mt /= q; mn /= q; let sxx = 0, sxy = 0;
+    for (let i = 0; i < m; i++) if (n[i] >= nIni){ const dn = n[i] - mn; sxx += dn * dn; sxy += dn * (t[i] - mt); }
+    b = sxx > 0 ? sxy / sxx : slot;
+    if (b < slot * .9 || b > slot * 1.1) b = slot;
+    t0 = mt - b * mn;
+  } else { b = slot; t0 = t[m - 1] - b * nUlt; }
+  const primeiroSlot = nUlt - periodo + 1;
+  let bpmLp = 15000 / b; while (bpmLp < 70) bpmLp *= 2; if (bpmLp > AT_K.BPM_MAX) bpmLp = AT_K.BPM_MAX;
+  const volta = [];
+  for (let i = 0; i < m; i++){
+    if (n[i] < primeiroSlot) continue;
+    for (let j = 0; j < qtd[i]; j++){
+      const nt = at.ouvido[prim[i] + j], quando = n[i] - primeiroSlot;
+      const rep = volta.find(z => z.quando === quando && z.idx === nt.idx);
+      if (rep){ if (nt.vel > rep.vel) rep.vel = nt.vel; continue; }
+      if (volta.length >= AT_K.MAX_VOLTA) return false;
+      volta.push({ quando, idx: nt.idx, slot: nt.slot, vel: nt.vel, acento: 0 });
+    }
+  }
+  if (!volta.length) return false;
+  let ritmo = '';
+  if (at.reconhecer){ const r = atForro(volta, periodo, b); if (r){ ritmo = 'FORRÓ'; bpmLp = r; } }   // o WR1
+  at.volta = volta; at.periodo = periodo; at.slotMs = b; at.bpmAchado = bpmLp; at.ritmoAchado = ritmo;
+  at.ancora0 = ins.base + t0 + b * (nUlt + 1);   // a semicolcheia 0 da próxima volta
+  return true;
+}
+// lpReconhecerPadraoFR, a parte do triângulo (B): 3 abafados e 1 aberto por tempo, volta de 4 ou 8. Os acentos da tabela vão por cima
+// (o aberto cheio, a cabeça 225, o "e" e o "a" 210, em 256). Os outros ritmos do FR pedem bumbo ou blocos, que aqui não há.
+function atForro(volta, periodo, slotMs){
+  if (periodo !== 4 && periodo !== 8) return 0;
+  const porSlot = new Array(periodo).fill(null);
+  for (const nt of volta){ if (nt.quando >= periodo || porSlot[nt.quando]) return 0; porSlot[nt.quando] = nt.idx; }
+  if (porSlot.some(x => !x)) return 0;
+  let sAb = -1;
+  for (let r = 0; r < 4 && sAb < 0; r++) if (porSlot.every((x, q) => x === ((q % 4) === r ? 'O' : 'C'))) sAb = r;
+  if (sAb < 0) return 0;
+  const cab1 = (sAb + 2) % 4;
+  for (const nt of volta){ const sub = (nt.quando + 4 - cab1) % 4; nt.acento = sub === 2 ? 256 : (sub === 0 ? 225 : 210); }
+  return Math.min(AT_K.BPM_MAX, Math.max(AT_K.BPM_MIN, 15000 / slotMs));
+}
+const atQuando = (v, i) => at.ancora0 + (v * at.periodo + at.volta[i].quando) * at.slotMs;
+const atTocando = () => modo === 'AT' && !at.ouvindo;
+const atSlotsNaVolta = () => new Set(at.volta.map(nt => nt.slot));
+function atAnotar(idx, slot){
+  if (modo !== 'AT' || !at.ouvindo) return null;
+  const nota = { quando: performance.now(), idx, slot, vel: 1 };
+  at.ouvido.push(nota);
+  if (at.ouvido.length > AT_K.MAX_NOTAS){ at.ouvido.shift(); at.perdeuInicio = true; }
+  clearTimeout(at.tEnt); at.tEnt = setTimeout(() => { at.verde = atEntender(); atMostrar(); }, AT_K.JUNTO_MS);
+  clearTimeout(at.tAband); at.tAband = setTimeout(() => { atEsquecer(); atMostrar('Parado por 6 s: esqueci o que ouvi. Toque a levada de novo.'); }, AT_K.ABANDONO_MS);
+  return nota;
+}
+function atEsquecer(){ at.ouvido = []; at.perdeuInicio = false; at.verde = false; at.volta = []; at.ritmoAchado = ''; clearTimeout(at.tEnt); clearTimeout(at.tAband); }
+// a LARGADA (lpLargar): a máquina assume dali, pulando o que passou no hold (o que passou há menos de 30 ms ainda toca)
+function atLargar(){
+  if (modo !== 'AT' || !at.ouvindo || !atEntender()) return false;
+  const agora = performance.now();
+  at.voltaN = 0; at.prox = 0;
+  for (let guarda = 0; guarda < 4 * AT_K.MAX_VOLTA; guarda++){
+    if (agora - atQuando(at.voltaN, at.prox) <= AT_K.ATRASO_OK_MS) break;
+    if (++at.prox >= at.volta.length){ at.prox = 0; at.voltaN++; }
+  }
+  at.ouvindo = false; at.verde = false; at.bpm = at.bpmAchado; at.ritmo = at.ritmoAchado;
+  clearTimeout(at.tEnt); clearTimeout(at.tAband);
+  clearInterval(at.relogio); at.relogio = setInterval(atRelogio, 25); atRelogio();
+  atMostrar();
+  return true;
+}
+// quem toca a volta: agenda no relógio do áudio as notas que caem nos próximos 120 ms
+function atRelogio(){
+  if (!atTocando()) return;
+  const agora = performance.now();
+  for (let guarda = 0; guarda < 64; guarda++){
+    const q = atQuando(at.voltaN, at.prox);
+    if (q > agora + AT_K.ADIANTE_MS) break;
+    const nt = at.volta[at.prox];
+    if (agora - q <= AT_K.ATRASO_PULA_MS){   // atrasou demais (a aba ficou em segundo plano): pula, como a largada
+      const g = (at.reconhecer && nt.acento) ? nt.acento / 256 : nt.vel;
+      tocar(nt.idx, ctx ? ctx.currentTime + (q - agora) / 1000 : null, g, true);
+    }
+    if (++at.prox >= at.volta.length){ at.prox = 0; at.voltaN++; }
+  }
+}
+// PARAR (o botão de um slot da volta): sem som, e volta a ouvir do zero
+function atParar(motivo){
+  clearInterval(at.relogio); at.relogio = null;
+  pararMaquina();
+  at.ouvindo = true; atEsquecer();
+  atMostrar(motivo || 'Parou. Toque a levada de novo pra outra volta.');
+}
+// o T+/T-: muda o andamento sem sair do lugar na volta
+function atAndamento(d){
+  if (!atTocando()) return;
+  const novo = Math.min(AT_K.BPM_MAX, Math.max(AT_K.BPM_MIN, Math.round(at.bpm) + d));
+  if (novo === at.bpm) return;
+  const agora = performance.now(), pos = (agora - at.ancora0) / at.slotMs;
+  at.slotMs *= at.bpm / novo; at.ancora0 = agora - pos * at.slotMs; at.bpm = novo;
+  atMostrar();
+}
+// o HOLD: segurar a última nota 0,3 s com o verde aceso larga a volta (lpSegurando)
+function apertou(slot, nota){
+  segurando = { slot, desde: performance.now(), nota };
+  clearTimeout(at.tHold);
+  if (nota) at.tHold = setTimeout(() => {
+    if (!segurando || segurando.nota !== nota || !at.ouvindo || at.ouvido[at.ouvido.length - 1] !== nota) return;
+    at.verde = atEntender();
+    if (at.verde) atLargar(); else atMostrar();
+  }, AT_K.HOLD_MS);
+}
+function soltou(slot){ if (segurando && segurando.slot === slot){ segurando = null; clearTimeout(at.tHold); } }
+// a entrada de todo toque: no AT, tocando, o slot da volta para; os outros tocam por cima (e, ouvindo, entram na conta)
+function entrada(slot){
+  ligarIni();
+  if (atTocando() && atSlotsNaVolta().has(slot)){ atParar(); return null; }
+  let tipo;
+  if (slot === 1){ $('#dica').textContent = ''; tipo = toqueTriS(); } else { tipo = slot === 2 ? 'C' : 'O'; tocar(tipo); }
+  return atAnotar(tipo, slot);
+}
+function esperaAtual(){ return (modo === 'AT' && at.bpm > 0) ? Math.min(2000, Math.max(250, 1.5 * 60000 / at.bpm)) : esperaMs; }   // esperaFimMedicaoMs
+function trocarModo(m, comAviso){
+  if (atTocando()){ clearInterval(at.relogio); at.relogio = null; pararMaquina(); }
+  modo = m; at.ouvindo = true; atEsquecer();
+  try { localStorage.setItem('triS.modo', m); } catch(e){}
+  $('#mSB').classList.toggle('on', m === 'SB'); $('#mAT').classList.toggle('on', m === 'AT');
+  $('#atPainel').style.display = m === 'AT' ? '' : 'none';
+  clearTimeout(at.tAviso); at.aviso = false;
+  if (m === 'AT' && comAviso){ at.aviso = true; at.tAviso = setTimeout(() => { at.aviso = false; atMostrar(); }, AT_K.AVISO_MS); }   // o "AUTO" da entrada
+  atMostrar();
+}
+function atMostrar(msg){
+  if (modo !== 'AT') return;
+  const led = $('#atLed'), tocando = atTocando();
+  led.className = tocando ? 'toca' : (at.verde ? 'verde' : '');
+  const bpm = tocando ? at.bpm : (at.verde ? at.bpmAchado : 0), ritmo = tocando ? at.ritmo : (at.verde ? at.ritmoAchado : '');
+  $('#atBpm').textContent = at.aviso ? 'AUTO' : (bpm ? Math.round(bpm) + ' BPM' : 'AT');
+  $('#atRitmo').textContent = at.aviso ? '' : ritmo;
+  $('#atMenos').disabled = $('#atMais').disabled = !tocando;
+  $('#atLargar').disabled = tocando || !at.verde;
+  let txt;
+  if (msg) txt = msg;
+  else if (tocando) txt = 'Tocando a volta (' + at.periodo + ' semicolcheias). Toque no triângulo pra parar.';
+  else if (at.verde) txt = 'Entendi a volta (' + at.periodo + ' semicolcheias). Segure o último toque 0,3 s pra largar.';
+  else txt = at.ouvido.length ? 'Ouvindo: continue até duas voltas saírem iguais.' : 'Ouvindo: toque a levada.';
+  $('#atEst').textContent = txt;
+}
+$('#mSB').addEventListener('click', () => trocarModo('SB', true));
+$('#mAT').addEventListener('click', () => trocarModo('AT', true));
+aoToque($('#atMenos'), () => atAndamento(-1));
+aoToque($('#atMais'), () => atAndamento(+1));
+aoToque($('#atLargar'), () => { ligarIni(); if (!atLargar()) atMostrar(); });
+$('#atWR').addEventListener('change', e => { at.reconhecer = e.target.checked; try { localStorage.setItem('triS.wr', at.reconhecer ? '1' : '0'); } catch(er){} if (at.ouvindo && at.ouvido.length){ at.verde = atEntender(); atMostrar(); } });
+try {
+  const wr = localStorage.getItem('triS.wr'); if (wr != null){ at.reconhecer = wr === '1'; $('#atWR').checked = at.reconhecer; }
+  trocarModo(localStorage.getItem('triS.modo') === 'AT' ? 'AT' : 'SB', false);
+} catch(e){ trocarModo('SB', false); }
 
 // v2.0 — o app (PWA): o sw.js guarda a página pra abrir sem internet, e o botão Instalar
 let pedidoInstalar = null;
